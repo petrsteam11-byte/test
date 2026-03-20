@@ -1,0 +1,21 @@
+stages:
+  - deploy
+
+deploy_with_compose:
+  stage: deploy
+  tags:
+    - vojtech-raspberrypi  # Zde musíš mít stejný TAG, jaký máš u Runneru!
+  script:
+    - cd my-app
+    # 2. Spustíme Docker Compose
+    #    -d       = Detached (běží na pozadí)
+    #    --build  = Vynutí sestavení nového image (důležité pro aktualizaci kódu!)
+    #    --remove-orphans = Smaže staré služby, pokud jsi je v compose smazal
+    - docker build -t spi-api .
+    - docker compose down
+    - docker compose up -d
+
+    # 3. Úklid starých images, aby se neplnil disk
+    - docker image prune -f
+  only:
+    - main
