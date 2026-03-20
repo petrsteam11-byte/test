@@ -1,0 +1,52 @@
+.div-parent {
+  height: 100%;
+  border: 1px solid #000;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+/* Aktivní oblast pro resize na pravé hraně – rozšířená dovnitř i ven (left/right) */
+.div-horizontal-resize::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -30px;           /* přesahuje 20px vpravo od hranice */
+  bottom: 0;
+  width: 60px;           /* 20px dovnitř + 20px ven od hranice */
+  cursor: col-resize;
+  z-index: 10;
+}
+
+/* Aktivní oblast pro resize na spodní hraně (vertikální změna výšky řádku) */
+.div-vertical-resize::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -30px;        /* 20px pod hranou */
+  height: 60px;         /* 20px nad + 20px pod hranou */
+  cursor: row-resize;
+  z-index: 10;
+}
+/* Improve drag robustness across devices */
+.div-horizontal-resize,
+.div-vertical-resize {
+  /* Prevent touch scrolling/zoom interfering with pointer events */
+  touch-action: none;
+  /* Avoid selecting text/images while dragging over content */
+  user-select: none;
+}
+
+/* Optional: explicit cursors if not already present via Tailwind */
+.div-horizontal-resize {
+  cursor: col-resize;
+}
+.div-parent > *:not(.div-horizontal-resize):not(.div-vertical-resize) {
+  margin: 0;
+}

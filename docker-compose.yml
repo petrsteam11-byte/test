@@ -1,0 +1,45 @@
+services:
+  next-app:
+    container_name: spi-api
+    image: spi-api
+    #build:
+    #  context: /docker/webove-rozhrani-spi-api-2.0/my-app
+    #  dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      #- "443:8000"
+      - "8000:8000"
+    environment:
+      - NODE_ENV=production
+      - SPI_SYSTEM_IDENTIFIER=${SPI_SYSTEM_IDENTIFIER}
+      - SPI_SYSTEM_PASS=${SPI_SYSTEM_PASS}
+      - SPI_API_BASE=${SPI_API_BASE}
+      - MONGODB_URI=${MONGODB_URI}
+#    volumes:
+#      - /docker/webove-rozhrani-spi-api-2.0/my-app/.env.local:/app/.env.local
+#      - /docker/webove-rozhrani-spi-api-2.0/my-app/.env:/app/.env
+#    volumes:
+#      - ./web/certs/wildcard.crt:/etc/ssl/certs/wildcard.crt
+#      - ./web/certs/wildcard.key:/etc/ssl/private/wildcard.key
+
+  mongo:
+    image: mongo
+    container_name: spi-api_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+    ports:
+      - 27020:27020
+
+  mongo-express:
+    image: mongo-express
+    container_name: spi-api_mongo-express
+    restart: unless-stopped
+    ports:
+      - 27021:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://root:root@mongo:27017/
+      ME_CONFIG_BASICAUTH_ENABLED: true
+      ME_CONFIG_BASICAUTH_USERNAME: root
+      ME_CONFIG_BASICAUTH_PASSWORD: root
